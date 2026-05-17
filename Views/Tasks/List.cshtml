@@ -1,0 +1,37 @@
+﻿@model List<taskManager.Models.Entities.TaskItem>
+
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<h1>Tasks</h1>
+
+<a class="btn btn-primary mb-3" asp-controller="Tasks" asp-action="Add">Add Task</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Due Date</th>
+            <th>Priority</th>
+            <th>Completed</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var task in Model)
+        {
+            <tr>
+                <td>@task.Title</td>
+                <td>@task.Description</td>
+                <td>@task.DueDate.ToShortDateString()</td>
+                <td>@task.Priority</td>
+                <td>@task.IsCompleted</td>
+                <td>
+                    <a class="btn btn-primary" asp-controller="Tasks" asp-action="Edit" asp-route-id="@task.Id">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

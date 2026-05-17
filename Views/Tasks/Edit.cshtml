@@ -1,0 +1,55 @@
+﻿@model taskManager.Models.Entities.TaskItem
+
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<h1>Edit Task</h1>
+
+@if (Model is null)
+{
+    <p>Task not found!</p>
+}
+else
+{
+    <form method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mt-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" asp-for="Title" />
+        </div>
+
+        <div class="mt-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" asp-for="Description"></textarea>
+        </div>
+
+        <div class="mt-3">
+            <label class="form-label">Due Date</label>
+            <input type="date" class="form-control" asp-for="DueDate" />
+        </div>
+
+        <div class="mt-3">
+            <label class="form-label">Priority</label>
+            <select class="form-control" asp-for="Priority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+
+        <div class="mt-3">
+            <input type="checkbox" class="form-check-input" asp-for="IsCompleted" />
+            <label class="form-check-label">Mark as Completed</label>
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-danger" asp-action="Delete" asp-controller="Tasks">Delete Task</button>
+        </div>
+    </form>
+}
